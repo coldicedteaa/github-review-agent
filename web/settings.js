@@ -12,7 +12,7 @@ const EFFORTS = ["low", "medium", "high", "xhigh", "max"];
 // are offered in the model lists, along with any other model the settings already use.
 const MODEL_ALIASES = {
   fable: "claude-fable-5-2",
-  opus: "claude-opus-5-5",
+  opus: "claude-opus-5-6",
   sonnet: "claude-sonnet-5-5",
   haiku: "claude-haiku-5-5",
 };
