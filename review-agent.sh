@@ -105,7 +105,7 @@ DISCUSSION_MAX_CHARS="${DISCUSSION_MAX_CHARS:-60000}"
 # they don't. An admin can pick another model or effort for one reply with "--model <name>" and
 # "--effort <level>" in the comment.
 # Claude Code CLI: uses this machine's `claude` login, and can run tools (read code, run gh, open PRs)
-CLAUDE_MODELS="${CLAUDE_MODELS:-claude-opus-5-5 claude-sonnet-5-5}"
+CLAUDE_MODELS="${CLAUDE_MODELS:-claude-opus-5-6 claude-sonnet-5-5}"
 CLAUDE_FLAGS="${CLAUDE_FLAGS:---dangerously-skip-permissions --no-session-persistence}"
 CLAUDE_EFFORT="${CLAUDE_EFFORT:-xhigh}" # low, medium, high, xhigh or max, for both Claude backends
 CLAUDE_TIMEOUT="${CLAUDE_TIMEOUT:-900}" # seconds, for both Claude backends
@@ -231,7 +231,7 @@ post_notice() {
   gh issue comment "$2" -R "$1" -b "$body" > /dev/null 2>&1 || log "Couldn't post a notice on $1 #$2"
 }
 
-# claude-opus-5-5 -> "Claude Opus 5.5"; other model names are shown as they are
+# claude-opus-5-6 -> "Claude Opus 5.6"; other model names are shown as they are
 model_display_name() {
   if [[ "$1" =~ ^claude-([a-z]+)-([0-9]+)-([0-9]+)$ ]]; then
     echo "Claude ${BASH_REMATCH[1]^} ${BASH_REMATCH[2]}.${BASH_REMATCH[3]}"
@@ -245,7 +245,7 @@ model_display_name() {
 # Short names accepted by "--model" in a comment; anything else is used as given
 resolve_model() {
   case "$1" in
-    opus) echo "claude-opus-5-5" ;;
+    opus) echo "claude-opus-5-6" ;;
     sonnet) echo "claude-sonnet-5-5" ;;
     haiku) echo "claude-haiku-5-5" ;;
     fable) echo "claude-fable-5-2" ;;

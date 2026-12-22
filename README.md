@@ -358,7 +358,7 @@ Keep the default model, but think harder:
 | Option | Values |
 | :--- | :--- |
 | `--method` | `cli` (Claude Code CLI), `api` (Claude API) or `agy` (Antigravity CLI); `claude-cli`, `claude-api` and `antigravity` also work. |
-| `--model` | `opus` (`claude-opus-5-5`), `sonnet` (`claude-sonnet-5-5`), `haiku` (`claude-haiku-5-5`), `fable` (`claude-fable-5-2`), or any full model ID. `--model=<name>` also works. |
+| `--model` | `opus` (`claude-opus-5-6`), `sonnet` (`claude-sonnet-5-5`), `haiku` (`claude-haiku-5-5`), `fable` (`claude-fable-5-2`), or any full model ID. `--model=<name>` also works. |
 | `--effort` | `low`, `medium`, `high`, `xhigh` or `max`. |
 
 - The method and model you name are tried first. If they fail, the configured ones are used as fallbacks, so you still get a reply. An unknown method is ignored.
@@ -383,7 +383,7 @@ Keep the default model, but think harder:
 | `POLL_INTERVAL` | No | `15` | Polling loop interval in seconds. |
 | `AI_BACKENDS` | No | `claude-cli claude-api` | Backends tried in order: `claude-cli` (Claude Code CLI), `claude-api` (Claude API), `agy` (Antigravity CLI). The settings page's method for each group replaces it once set. |
 | `DISCUSSION_MAX_CHARS` | No | `60000` | Most characters of earlier discussion put in the prompt; the oldest entries are left out beyond it. |
-| `CLAUDE_MODELS` | No | `claude-opus-5-5 claude-sonnet-5-5` | Models for the Claude Code CLI. The first is the default; the rest are fallbacks. The access settings' models replace it once they exist. |
+| `CLAUDE_MODELS` | No | `claude-opus-5-6 claude-sonnet-5-5` | Models for the Claude Code CLI. The first is the default; the rest are fallbacks. The access settings' models replace it once they exist. |
 | `CLAUDE_API_MODELS` | No | `$CLAUDE_MODELS` | Models for the Claude API, in the same form, also replaced by the access settings. |
 | `CLAUDE_EFFORT` | No | `xhigh` | Effort for both Claude backends: `low`, `medium`, `high`, `xhigh` or `max`. Used for the admins' first access settings. |
 | `ANTHROPIC_API_KEY` | No | — | Claude API key, used only when none is saved on the Settings page. The CLI backend never uses it; it uses its own `claude` login. |

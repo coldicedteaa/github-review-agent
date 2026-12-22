@@ -19,7 +19,7 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-// claude-opus-5-5 -> Claude Opus 5.5
+// claude-opus-5-6 -> Claude Opus 5.6
 function modelName(id) {
   const match = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(id || "");
   if (!match) return id || "";
